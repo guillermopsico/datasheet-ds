@@ -1,0 +1,4 @@
+index.db
+*.pdf
+__pycache__/
+*.pyc
