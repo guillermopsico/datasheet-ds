@@ -28,6 +28,8 @@ MODEL  = "/data/data/com.termux/files/home/Models/nomic-embed-text-v1.5.Q4_K_M.g
 LEMB   = os.path.join(TPREF, "bin", "llama-embedding")
 BATCH  = 48          # lineas por carga de llama-embedding
 DIM    = 768
+# Carpeta por defecto de datasheets (Android Downloads, visible desde el proot).
+DEFDIR = os.environ.get("DS_DIR", "/sdcard/Download/datasheet")
 os.makedirs(BASE, exist_ok=True)
 
 # ---------- DB ----------
@@ -125,7 +127,9 @@ def cmd_index(a):
         s = sha1(f)
         if c.execute("SELECT 1 FROM chunks WHERE sha=? LIMIT 1", (s,)).fetchone():
             print(f"  (ya indexado) {os.path.basename(f)}"); continue
-        mod = a.mod or re.sub(r"\.pdf$", "", os.path.basename(f), flags=re.I)
+        stem = re.sub(r"\.pdf$", "", os.path.basename(f), flags=re.I)
+        stem = re.sub(r"[_\- ]?datasheet$", "", stem, flags=re.I)
+        mod = a.mod or stem
         print(f"Indexando {os.path.basename(f)} -> modulo '{mod}' ...", flush=True)
         rows = []
         for page, ptext in pdf_pages(f):
@@ -209,7 +213,7 @@ def main():
     p = argparse.ArgumentParser(prog="ds", description="Datasheets PDF deterministas")
     p.add_argument("--cpu", action="store_true", help="forzar CPU (default: GPU Vulkan)")
     sub = p.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("index"); s.add_argument("target"); s.add_argument("--mod")
+    s = sub.add_parser("index"); s.add_argument("target", nargs="?", default=DEFDIR); s.add_argument("--mod")
     s.set_defaults(fn=cmd_index)
     s = sub.add_parser("buscar"); s.add_argument("query"); s.add_argument("-k", type=int, default=5)
     s.add_argument("--mod"); s.set_defaults(fn=cmd_buscar)

@@ -24,19 +24,22 @@ por GPU indexando muchos PDFs juntos. Acá:
 ## Uso
 
 ```
-ds index <pdf-o-carpeta> [--mod NOMBRE]   # indexa (GPU; --cpu para forzar CPU)
+ds index [pdf-o-carpeta] [--mod NOMBRE]   # indexa (GPU; --cpu para forzar CPU)
 ds buscar "pregunta" [-k 5] [--mod NAME]  # pasajes reales + archivo + página
 ds comparar "feature" mod1 mod2 ...       # mejor pasaje de cada módulo, lado a lado
 ds list                                   # módulos indexados
 ds borrar <mod>                           # saca un módulo del índice
 ```
 
+`ds index` sin argumento usa la carpeta por defecto **`/sdcard/Download/datasheet`**
+(cambiable con la variable `DS_DIR`). El nombre del módulo sale del archivo, sin el
+sufijo `_datasheet`.
+
 Ejemplos:
 ```
-ds index ~/datasheets/BG95-M3.pdf --mod BG95
-ds index ~/datasheets/SIM7000G.pdf --mod SIM7000G
+ds index                                  # indexa todos los PDF de la carpeta default
 ds buscar "soporta banda B28 700 MHz"
-ds comparar "bandas LTE soportadas" BG95 SIM7000G
+ds comparar "bandas LTE soportadas" QUECTEL_BG96 SIMCOM_SIM7670G
 ```
 
 ## Requisitos
