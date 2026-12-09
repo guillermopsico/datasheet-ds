@@ -1,18 +1,21 @@
 # datasheet-ds
 
-Buscador y comparador **determinista** de datasheets PDF para el T-1000.
+Buscador y comparador **determinista** de datasheets PDF.
+
+Pensado para **Samsung Galaxy S25 FE**, pero **usable en cualquier smartphone
+Android** con Termux (y también en Linux de escritorio).
 
 No usa ningún LLM generativo → **no alucina**. Extrae el texto con `pdftotext` y
 recupera los **pasajes reales** por similitud de embeddings (`nomic-embed-text`,
 768d). Cada resultado trae **archivo + página**. Mismo query → mismo resultado.
 
-> Nace de la lección de `llm-gpu-vulkan`: para DATOS exactos, código determinista
-> (como `causa` o `pdp-llm`), no un LLM chico. Acá el "modelo" solo embebe para
-> **buscar**, nunca para redactar la respuesta.
+> Idea: para DATOS exactos conviene código determinista, no un LLM chico (que
+> alucina). Acá el "modelo" solo embebe para **buscar**, nunca para redactar la
+> respuesta.
 
 ## Por qué no revienta (OOM)
 
-El intento viejo (`datasheet-search`) voló por el lmkd: cargaba **bge-m3 (2 GB)**
+Un intento previo voló por el lmkd (low-memory killer): cargaba **bge-m3 (2 GB)**
 por GPU indexando muchos PDFs juntos. Acá:
 - **nomic-embed (84 MB)** en vez de bge-m3.
 - **un PDF por vez**, en **lotes** de 48 pasajes.
@@ -36,7 +39,7 @@ ds buscar "soporta banda B28 700 MHz"
 ds comparar "bandas LTE soportadas" BG95 SIM7000G
 ```
 
-## Requisitos (ya presentes en T-1000)
+## Requisitos
 
 - `pdftotext` (poppler) en el proot.
 - Python: `numpy`.
