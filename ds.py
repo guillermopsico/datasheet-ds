@@ -20,7 +20,7 @@ Uso:
 import os, sys, re, sqlite3, subprocess, json, hashlib, tempfile, argparse
 import numpy as np
 
-HOME   = "/root"
+HOME   = os.path.expanduser("~")          # portable: proot (/root) o Termux (~)
 BASE   = os.path.join(HOME, "datasheet-ds")
 DB     = os.path.join(BASE, "index.db")
 TPREF  = "/data/data/com.termux/files/usr"           # Termux usr

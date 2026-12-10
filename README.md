@@ -42,13 +42,16 @@ ds buscar "soporta banda B28 700 MHz"
 ds comparar "bandas LTE soportadas" QUECTEL_BG96 SIMCOM_SIM7670G
 ```
 
-## Requisitos
+## Requisitos (Termux)
 
-- `pdftotext` (poppler) en el proot.
-- Python: `numpy`.
-- Termux: `llama-cpp` + `llama-cpp-backend-vulkan`, y el modelo
-  `~/Models/nomic-embed-text-v1.5.Q4_K_M.gguf` (84 MB). Se invoca con el truco de
-  entorno de Termux (`unset LD_LIBRARY_PATH`, PATH/PREFIX de Termux).
+Corre **nativo en Termux** (y también en el proot Debian; el script es portable).
+Necesita en Termux:
+- `pdftotext` (poppler) → `pkg install poppler`
+- `numpy` → `pkg install python-numpy`
+- `llama-cpp` + `llama-cpp-backend-vulkan` (GPU) y el modelo
+  `~/Models/nomic-embed-text-v1.5.Q4_K_M.gguf` (84 MB).
+
+Instalación: copiar `ds.py` a `~/datasheet-ds/` y `bin/ds` a `$PREFIX/bin/ds`.
 
 ## Notas
 

@@ -1,2 +1,2 @@
-#!/bin/sh
-exec python3 /root/datasheet-ds/ds.py "$@"
+#!/data/data/com.termux/files/usr/bin/sh
+exec python "$HOME/datasheet-ds/ds.py" "$@"
